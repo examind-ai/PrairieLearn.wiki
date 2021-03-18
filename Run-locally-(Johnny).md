@@ -113,6 +113,7 @@ docker exec -it postgres-pl psql -h localhost -U postgres
 \l
 \c pltest # after running npm test
 \dt
+select count(*) from questions;
 ```
 
 Run tests:
