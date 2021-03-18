@@ -27,6 +27,7 @@ npm ci
 ```
 
 Install pyenv: https://gist.github.com/monkut/35c2ef098b871144b49f3f9979032cee
+
 Note: before installing pyenv, these were the outputs:
 
 Seville (before)
@@ -40,9 +41,9 @@ Python 3.6.7
 Seville (after)
 ```
 $ python --version
-Python 3.9.2
+Python 3.8.8
 $ python3 --version
-Python 3.9.2
+Python 3.8.8
 ```
 
 Manaslu (before)
@@ -53,14 +54,15 @@ $ python3 --version
 Python 3.8.2
 ```
 
-2021-03-18 update: Didn't install pyenv on Manaslu's WSL
-
-2021-03-18 update: Installed Python 3.8 b/c/ with 3.9, got this error:
+Can't use Python 3.9 b/c tensorflow 2.4.1 only supports 3.6-3.8: https://pypi.org/project/tensorflow/
+With 3.9, I got this error when trying to `python3 -m pip install -r requirements.txt`
 ```
 ERROR: Could not find a version that satisfies the requirement tensorflow==2.4.1
 ERROR: No matching distribution found for tensorflow==2.4.1
 ```
-Install 3.8:
+
+Install Python 3.8.
+
 ```
 pyenv install 3.8.8
 pyenv global 3.8.8
@@ -68,8 +70,33 @@ pip install pip --upgrade
 pip install pipenv
 ```
 
+2021-03-18 update: Didn't install pyenv on Manaslu's WSL
+
 ```
 cd graders/python
+python3 -m pip install -r requirements.txt
+```
+
+Got this error when running the above:
+```
+    creating build/temp.linux-x86_64-3.8/pygraphviz
+    gcc -pthread -Wno-unused-result -Wsign-compare -DNDEBUG -g -fwrapv -O3 -Wall -fPIC -I/home/johnny/.pyenv/versions/3.8.8/include/python3.8 -c pygraphviz/graphviz_wrap.c -o build/temp.linux-x86_64-3.8/pygraphviz/graphviz_wrap.o
+    pygraphviz/graphviz_wrap.c:2711:10: fatal error: graphviz/cgraph.h: No such file or directory
+     #include "graphviz/cgraph.h"
+              ^~~~~~~~~~~~~~~~~~~
+    compilation terminated.
+    error: command 'gcc' failed with exit status 1
+```
+
+To fix this, executed this (source: https://stackoverflow.com/a/44009261/188740 and reference: https://github.com/pygraphviz/pygraphviz/issues/155):
+
+```
+sudo apt-get install python-dev graphviz libgraphviz-dev pkg-config
+```
+
+Then proceeded with:
+
+```
 python3 -m pip install -r requirements.txt
 ```
 
