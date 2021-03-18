@@ -27,7 +27,7 @@ Note: this didn't work, so may need to install pip packages manually:
 ```
 python3 -m pip install -r requirements.txt
 ```
-_Result: /usr/bin/python3: No module named pip_
+Result: `/usr/bin/python3: No module named pip`
 
 Run tests:
 
