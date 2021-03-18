@@ -55,11 +55,24 @@ Python 3.8.2
 
 2021-03-18 update: Didn't install pyenv on Manaslu's WSL
 
+2021-03-18 update: Installed Python 3.8 b/c/ with 3.9, got this error:
+```
+ERROR: Could not find a version that satisfies the requirement tensorflow==2.4.1
+ERROR: No matching distribution found for tensorflow==2.4.1
+```
+Install 3.8:
+```
+pyenv install 3.8.8
+pyenv global 3.8.8
+# Open to terminal to pick up global change
+pip install pip --upgrade
+pip install pipenv
+```
+
 ```
 cd graders/python
 python3 -m pip install -r requirements.txt
 ```
-Result: `/usr/bin/python3: No module named pip`
 
 Start postgres:
 
