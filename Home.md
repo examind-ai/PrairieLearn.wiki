@@ -15,6 +15,13 @@ http://localhost:4100/
 
 ## Run natively in WSL
 
+Use Windows Terminal to remove `node_modules` first (WSL doesn't seem to have the right permission)
+```
+rm -r -fo node_modules
+```
+
+Continue in WSL...
+
 ```
 npm ci
 ```
