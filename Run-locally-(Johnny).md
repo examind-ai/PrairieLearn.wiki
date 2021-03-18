@@ -106,6 +106,15 @@ Start postgres:
 docker run --name postgres-pl -e POSTGRES_USER=postgres -e POSTGRES_HOST_AUTH_METHOD=trust -d -p 5432:5432 postgres
 ```
 
+Connect to postgres:
+
+```
+docker exec -it postgres-pl psql -h localhost -U postgres
+\l
+\c pltest # after running npm test
+\dt
+```
+
 Run tests:
 Note: failed due to database.
 
