@@ -22,7 +22,7 @@ npm ci
 Install pyenv: https://gist.github.com/monkut/35c2ef098b871144b49f3f9979032cee
 Note: before installing pyenv, these were the outputs:
 
-Seville
+Seville (before)
 ```
 $ python --version
 Python 2.7.17
@@ -30,7 +30,15 @@ $ python3 --version
 Python 3.6.7
 ```
 
-Manaslu
+Seville (after)
+```
+$ python --version
+Python 3.9.2
+$ python3 --version
+Python 3.9.2
+```
+
+Manaslu (before)
 ```
 $ python --version
 Command 'python' not found...
