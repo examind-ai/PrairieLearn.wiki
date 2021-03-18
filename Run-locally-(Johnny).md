@@ -129,11 +129,31 @@ Run linters:
 make lint
 ```
 
+2021-03-18: `make lint` fails with this:
+
+```
+eslint --ext js "**/*.js"
+/bin/sh: 1: eslint: not found
+Makefile:20: recipe for target 'lint-js' failed
+make: *** [lint-js] Error 127
+```
+
 Run server:
-Note: failed due to redis and python.
 
 ```
 node server
+```
+
+2021-03-18: `node server` doesn't work with many errors that start with this:
+
+```
+error: Unexpected STDERR data: Traceback (most recent call last):
+  File "/mnt/c/Users/Johnny/projects/PrairieLearn/lib/python-caller-trampoline.py", line 25, in <module>
+    import prairielearn, lxml.html, html, numpy, random, math, chevron, matplotlib
+  File "/mnt/c/Users/Johnny/projects/PrairieLearn/question-servers/freeformPythonLib/prairielearn.py", line 1, in <module>
+    import lxml.html
+ModuleNotFoundError: No module named 'lxml'
+ {"childIsNull":false,"callbackIsNull":true,"timeoutIDIsNull":true,"outputStdout":"","outputStderr":"","outputBoth":"","outputData":"","stack":"Error\n    at PythonCaller._errorData (/mnt/c/Users/Johnny/projects/PrairieLearn/lib/code-caller.js:397:29)\n    at PythonCaller._logError (/mnt/c/Users/Johnny/projects/PrairieLearn/lib/code-caller.js:414:30)\n    at PythonCaller._handleStderrData (/mnt/c/Users/Johnny/projects/PrairieLearn/lib/code-caller.js:272:18)\n    at Socket.emit (events.js:311:20)\n    at Socket.EventEmitter.emit (domain.js:482:12)\n    at addChunk (_stream_readable.js:294:12)\n    at readableAddChunk (_stream_readable.js:271:13)\n    at Socket.Readable.push (_stream_readable.js:209:10)\n    at Pipe.onStreamRead (internal/stream_base_commons.js:186:23)","lastCallData":null}
 ```
 
 Connect to postgres:
