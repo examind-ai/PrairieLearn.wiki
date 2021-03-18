@@ -134,7 +134,7 @@ node server
 Connect to postgres:
 
 ```
-docker exec -it postgres-pl psql -h localhost -U postgres
+docker exec -it pl-postgres psql -h localhost -U postgres
 \l
 \c pltest # after running npm test
 \dt
