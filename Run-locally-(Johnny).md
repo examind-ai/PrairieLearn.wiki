@@ -103,19 +103,14 @@ python3 -m pip install -r requirements.txt
 Start postgres:
 
 ```
-docker run --name postgres-pl -e POSTGRES_USER=postgres -e POSTGRES_HOST_AUTH_METHOD=trust -d -p 5432:5432 postgres
+docker run --name pl-postgres -e POSTGRES_USER=postgres -e POSTGRES_HOST_AUTH_METHOD=trust -d -p 5432:5432 postgres
 ```
 
-Connect to postgres:
+Start redis:
 
 ```
-docker exec -it postgres-pl psql -h localhost -U postgres
-\l
-\c pltest # after running npm test
-\dt
-select count(*) from questions;
+docker run --name pl-redis -d -p 6379:6379 redis
 ```
-
 Run tests:
 Note: failed due to database.
 
@@ -134,4 +129,14 @@ Note: failed due to redis and python.
 
 ```
 node server
+```
+
+Connect to postgres:
+
+```
+docker exec -it postgres-pl psql -h localhost -U postgres
+\l
+\c pltest # after running npm test
+\dt
+select count(*) from questions;
 ```
