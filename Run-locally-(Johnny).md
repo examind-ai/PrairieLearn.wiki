@@ -64,7 +64,6 @@ Install 3.8:
 ```
 pyenv install 3.8.8
 pyenv global 3.8.8
-# Open to terminal to pick up global change
 pip install pip --upgrade
 pip install pipenv
 ```
