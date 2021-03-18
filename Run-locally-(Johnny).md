@@ -112,10 +112,15 @@ Start redis:
 docker run --name pl-redis -d -p 6379:6379 redis
 ```
 Run tests:
-Note: failed due to database.
 
 ```
 npm test
+```
+
+2021-03-18: `npm test` stops working on this step and gets stuck:
+
+```
+2594) "after all" hook: drop the template database in "{root}":)
 ```
 
 Run linters:
