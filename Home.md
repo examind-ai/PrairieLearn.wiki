@@ -15,16 +15,33 @@ http://localhost:4100/
 
 ## Run natively in WSL
 
-After running `npm ci` with Docker per instructions above...
-
 ```
-sudo apt-get update
-sudo apt-get install python-pip
+npm ci
 ```
 
-Note: this didn't work, so may need to install pip packages manually:
+Install pyenv: https://gist.github.com/monkut/35c2ef098b871144b49f3f9979032cee
+Note: before installing pyenv, these were the outputs:
+
+Seville
+```
+$ python --version
+Python 2.7.17
+$ python3 --version
+Python 3.6.7
+```
+
+Manaslu
+```
+$ python --version
+Command 'python' not found...
+$ python3 --version
+Python 3.8.2
+```
+
+Note: the following didn't work, so may need to install pip packages manually:
 
 ```
+cd graders/python
 python3 -m pip install -r requirements.txt
 ```
 Result: `/usr/bin/python3: No module named pip`
