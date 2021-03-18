@@ -53,7 +53,7 @@ $ python3 --version
 Python 3.8.2
 ```
 
-Note: the following didn't work, so may need to install pip packages manually:
+2021-03-18 update: Didn't install pyenv on Manaslu's WSL
 
 ```
 cd graders/python
