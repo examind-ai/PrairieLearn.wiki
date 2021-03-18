@@ -29,6 +29,12 @@ python3 -m pip install -r requirements.txt
 ```
 Result: `/usr/bin/python3: No module named pip`
 
+Start postgres:
+
+```
+docker run --name postgres-pl -e POSTGRES_USER=postgres -e POSTGRES_HOST_AUTH_METHOD=trust -d -p 5432:5432 postgres
+```
+
 Run tests:
 
 ```
