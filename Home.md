@@ -36,6 +36,7 @@ docker run --name postgres-pl -e POSTGRES_USER=postgres -e POSTGRES_HOST_AUTH_ME
 ```
 
 Run tests:
+Note: failed due to database.
 
 ```
 npm test
@@ -48,6 +49,7 @@ make lint
 ```
 
 Run server:
+Note: failed due to redis and python.
 
 ```
 node server
